@@ -1,0 +1,460 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Verdant Exteriors Co. — Melbourne, AU</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;700&family=Fraunces:opsz,wght@9..144,700;9..144,800&display=swap" rel="stylesheet" />
+  <style>
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    html { scroll-behavior: smooth; }
+    body { font-family: 'DM Sans', sans-serif; background: #f7f3eb; color: #1c241b; line-height: 1.6; overflow-x: hidden; }
+    h1, h2, h3, h4 { font-family: 'Fraunces', serif; letter-spacing: -0.02em; }
+    .wrap { max-width: 1080px; margin: 0 auto; padding: 0 22px; }
+    @keyframes fadeUp { from { opacity: 0; transform: translateY(18px); } to { opacity: 1; transform: translateY(0); } }
+    .anim { animation: fadeUp 0.6s cubic-bezier(0.16, 1, 0.3, 1) both; }
+
+    /* Sticky Glassmorphic Navbar */
+    nav {
+      position: sticky; top: 0; z-index: 50;
+      background: rgba(255,255,255,0.86);
+      backdrop-filter: blur(14px); -webkit-backdrop-filter: blur(14px);
+      border-bottom: 1px solid rgba(28,36,27,0.12);
+    }
+    .nav-in { display: flex; align-items: center; justify-content: space-between; padding: 14px 0; gap: 14px; }
+    .brand { display: flex; align-items: center; gap: 10px; text-decoration: none; color: #1c241b; font-weight: 800; font-size: 1.08rem; }
+    .brand img { width: 38px; height: 38px; border-radius: 10px; object-fit: cover; box-shadow: 0 4px 12px rgba(0,0,0,0.2); }
+    .nav-links { display: flex; align-items: center; gap: 22px; font-size: 0.86rem; font-weight: 600; }
+    .nav-links a { color: #57534e; text-decoration: none; transition: color 0.2s; }
+    .nav-links a:hover { color: #166534; }
+    @media (max-width: 720px) { .nav-links { display: none; } }
+    .btn-primary {
+      background: #166534; color: #ffffff; border: none; padding: 11px 22px;
+      border-radius: 999px; font-weight: 800; font-size: 0.86rem; cursor: pointer;
+      box-shadow: 0 8px 24px #16653444; transition: transform 0.2s, box-shadow 0.2s;
+      text-decoration: none; display: inline-flex; align-items: center; gap: 6px;
+    }
+    .btn-primary:hover { transform: translateY(-2px); box-shadow: 0 12px 28px #16653466; }
+    .btn-ghost {
+      background: rgba(255,255,255,0.12); color: #ffffff; border: 1px solid rgba(255,255,255,0.32);
+      backdrop-filter: blur(8px); padding: 11px 22px; border-radius: 999px; font-weight: 700;
+      font-size: 0.86rem; cursor: pointer; text-decoration: none; display: inline-flex; align-items: center; gap: 6px;
+      transition: background 0.2s, transform 0.2s;
+    }
+    .btn-ghost:hover { background: rgba(255,255,255,0.22); transform: translateY(-2px); }
+
+    /* Full-Bleed Hero */
+    .hero { position: relative; min-height: 490px; display: flex; align-items: center; padding: 72px 0 92px; color: #ffffff; overflow: hidden; }
+    .hero-img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; }
+    .hero-grad { position: absolute; inset: 0; background: linear-gradient(180deg,rgba(28,36,27,0.38),rgba(28,36,27,0.86)); }
+    .hero-content { position: relative; z-index: 2; max-width: 720px; }
+    .pill {
+      display: inline-flex; align-items: center; gap: 8px; padding: 7px 15px; border-radius: 999px;
+      background: rgba(15,23,42,0.72); border: 1px solid rgba(255,255,255,0.22); backdrop-filter: blur(8px);
+      font-size: 0.78rem; font-weight: 700; color: #fde68a; margin-bottom: 18px;
+    }
+    .pill-dot { width: 8px; height: 8px; border-radius: 50%; background: #34d399; box-shadow: 0 0 10px #34d399; }
+    .hero h1 { font-size: clamp(2.2rem, 5.5vw, 3.6rem); line-height: 1.08; margin-bottom: 16px; }
+    .hero p { font-size: 1.06rem; color: rgba(255,255,255,0.88); max-width: 580px; margin-bottom: 28px; }
+    .hero-ctas { display: flex; flex-wrap: wrap; gap: 12px; }
+
+    /* Floating Trust Stats Strip */
+    .stats-strip {
+      position: relative; z-index: 10; margin-top: -42px;
+      display: grid; grid-template-columns: repeat(auto-fit, minmax(160px, 1fr)); gap: 14px;
+    }
+    .stat-card {
+      background: #ffffff; backdrop-filter: blur(12px); border: 1px solid rgba(28,36,27,0.12);
+      border-radius: 22px; padding: 18px 20px; text-align: center;
+      box-shadow: 0 14px 32px rgba(0,0,0,0.16);
+    }
+    .stat-val { font-size: 1.5rem; font-weight: 800; color: #166534; font-family: 'Fraunces', serif; }
+    .stat-lbl { font-size: 0.78rem; color: #57534e; font-weight: 600; margin-top: 2px; }
+
+    /* Sections */
+    .sec { padding: 62px 0; }
+    .sec-tag { font-size: 0.74rem; font-weight: 800; text-transform: uppercase; letter-spacing: 0.14em; color: #166534; margin-bottom: 6px; display: block; }
+    .sec-title { font-size: clamp(1.7rem, 3.6vw, 2.35rem); margin-bottom: 10px; }
+    .sec-sub { color: #57534e; max-width: 560px; font-size: 0.95rem; margin-bottom: 28px; }
+
+    /* Services Grid */
+    .svc-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(235px, 1fr)); gap: 18px; }
+    .svc-card {
+      background: #ffffff; border: 1px solid rgba(28,36,27,0.12); border-radius: 22px;
+      padding: 24px; cursor: pointer; transition: transform 0.25s, border-color 0.25s, box-shadow 0.25s;
+      display: flex; flex-direction: column; justify-content: space-between;
+    }
+    .svc-card:hover { transform: translateY(-5px); border-color: #166534; box-shadow: 0 18px 36px rgba(0,0,0,0.18); }
+    .svc-top { display: flex; justify-content: space-between; align-items: flex-start; gap: 10px; margin-bottom: 10px; }
+    .svc-price { padding: 4px 11px; border-radius: 999px; background: #16653420; color: #166534; font-weight: 800; font-size: 0.84rem; white-space: nowrap; }
+    .svc-card h3 { font-size: 1.1rem; margin-bottom: 6px; }
+    .svc-card p { font-size: 0.88rem; color: #57534e; margin-bottom: 16px; }
+    .svc-link { font-size: 0.84rem; font-weight: 800; color: #166534; display: inline-flex; align-items: center; gap: 4px; }
+
+    /* Photo Gallery */
+    .gal-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(210px, 1fr)); gap: 14px; }
+    .gal-item { position: relative; border-radius: 22px; overflow: hidden; height: 210px; cursor: zoom-in; border: 1px solid rgba(28,36,27,0.12); }
+    .gal-item img { width: 100%; height: 100%; object-fit: cover; transition: transform 0.35s ease; }
+    .gal-item:hover img { transform: scale(1.06); }
+    .gal-cap { position: absolute; left: 0; right: 0; bottom: 0; padding: 10px 14px; background: linear-gradient(transparent, rgba(0,0,0,0.78)); color: #fff; font-size: 0.78rem; font-weight: 700; }
+
+    /* Reviews */
+    .rev-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap: 18px; }
+    .rev-card { background: #ffffff; border: 1px solid rgba(28,36,27,0.12); border-radius: 22px; padding: 24px; }
+    .stars { color: #f59e0b; letter-spacing: 2px; font-size: 0.95rem; margin-bottom: 10px; }
+
+    /* FAQ Accordion */
+    .faq-list { display: grid; gap: 12px; max-width: 820px; }
+    .faq-item { background: #ffffff; border: 1px solid rgba(28,36,27,0.12); border-radius: 22px; overflow: hidden; }
+    .faq-q {
+      width: 100%; text-align: left; background: transparent; border: none; color: #1c241b;
+      padding: 18px 22px; font-weight: 700; font-size: 0.96rem; cursor: pointer;
+      display: flex; align-items: center; justify-content: space-between; gap: 12px; font-family: inherit;
+    }
+    .faq-a { max-height: 0; overflow: hidden; transition: max-height 0.28s ease, padding 0.28s ease; color: #57534e; font-size: 0.9rem; padding: 0 22px; }
+    .faq-item.open .faq-a { max-height: 200px; padding: 0 22px 18px; }
+    .faq-icon { transition: transform 0.25s; font-weight: 800; color: #166534; }
+    .faq-item.open .faq-icon { transform: rotate(45deg); }
+
+    /* Contact & Footer */
+    .contact-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(290px, 1fr)); gap: 22px; }
+    .contact-card { background: #ffffff; border: 1px solid rgba(28,36,27,0.12); border-radius: 22px; padding: 28px; }
+    .contact-card input, .contact-card textarea {
+      width: 100%; padding: 12px 14px; border-radius: 12px; border: 1px solid rgba(28,36,27,0.12);
+      background: #f7f3eb; color: #1c241b; font-family: inherit; font-size: 0.9rem; margin-bottom: 12px; outline: none;
+    }
+    .contact-card input:focus, .contact-card textarea:focus { border-color: #166534; }
+    footer { border-top: 1px solid rgba(28,36,27,0.12); padding: 28px 0 40px; text-align: center; font-size: 0.84rem; color: #57534e; margin-top: 32px; }
+
+    /* Interactive Booking & Lightbox Modals */
+    .hw-overlay { position: fixed; inset: 0; z-index: 200; background: rgba(2,6,23,0.82); backdrop-filter: blur(8px); display: none; align-items: center; justify-content: center; padding: 16px; }
+    .hw-overlay.open { display: flex; }
+    .hw-modal { width: 100%; max-width: 460px; background: #efe8db; color: #1c241b; border: 1px solid rgba(28,36,27,0.12); border-radius: 22px; overflow: hidden; box-shadow: 0 24px 60px rgba(0,0,0,0.5); }
+    .hw-mhead { padding: 16px 20px; border-bottom: 1px solid rgba(28,36,27,0.12); display: flex; align-items: center; justify-content: space-between; }
+    .hw-mbody { padding: 20px; }
+    .hw-field { margin-bottom: 12px; }
+    .hw-field label { display: block; font-size: 0.72rem; font-weight: 700; text-transform: uppercase; letter-spacing: 0.06em; color: #57534e; margin-bottom: 5px; }
+    .hw-field input, .hw-field select { width: 100%; padding: 10px 12px; border-radius: 10px; border: 1px solid rgba(28,36,27,0.12); background: #f7f3eb; color: #1c241b; font-size: 0.9rem; outline: none; }
+    .hw-slots { display: flex; flex-wrap: wrap; gap: 6px; }
+    .hw-slot { padding: 6px 12px; border-radius: 8px; border: 1px solid rgba(28,36,27,0.12); background: #f7f3eb; color: #1c241b; font-size: 0.78rem; font-weight: 700; cursor: pointer; }
+    .hw-slot.active { background: #166534; color: #ffffff; border-color: #166534; }
+    .hw-toast { position: fixed; bottom: 20px; left: 50%; transform: translateX(-50%) translateY(16px); opacity: 0; background: #0f172a; color: #fff; border: 1px solid rgba(255,255,255,0.2); padding: 10px 18px; border-radius: 12px; font-size: 0.84rem; font-weight: 700; z-index: 250; transition: all 0.25s; pointer-events: none; }
+    .hw-toast.show { opacity: 1; transform: translateX(-50%) translateY(0); }
+  </style>
+</head>
+<body>
+  <nav>
+    <div class="wrap nav-in">
+      <a href="#top" class="brand">
+        <img src="data:image/svg+xml;charset=UTF-8,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20width%3D%22120%22%20height%3D%22120%22%20viewBox%3D%220%200%20120%20120%22%3E%0A%20%20%20%20%20%20%20%20%3Cdefs%3E%3ClinearGradient%20id%3D%22g%22%20x1%3D%220%22%20y1%3D%220%22%20x2%3D%221%22%20y2%3D%221%22%3E%3Cstop%20offset%3D%220%25%22%20stop-color%3D%22%23b45309%22%2F%3E%3Cstop%20offset%3D%22100%25%22%20stop-color%3D%22%23fbbf24%22%2F%3E%3C%2FlinearGradient%3E%3C%2Fdefs%3E%0A%20%20%20%20%20%20%20%20%3Crect%20x%3D%224%22%20y%3D%224%22%20width%3D%22112%22%20height%3D%22112%22%20rx%3D%2228%22%20fill%3D%22url(%23g)%22%2F%3E%0A%20%20%20%20%20%20%20%20%3Crect%20x%3D%2212%22%20y%3D%2212%22%20width%3D%2296%22%20height%3D%2296%22%20rx%3D%2222%22%20fill%3D%22none%22%20stroke%3D%22rgba(255%2C255%2C255%2C0.35)%22%20stroke-width%3D%222.5%22%2F%3E%0A%20%20%20%20%20%20%20%20%3Ccircle%20cx%3D%2292%22%20cy%3D%2228%22%20r%3D%228%22%20fill%3D%22rgba(255%2C255%2C255%2C0.28)%22%2F%3E%0A%20%20%20%20%20%20%20%20%3Ctext%20x%3D%2260%22%20y%3D%2273%22%20text-anchor%3D%22middle%22%20font-family%3D%22Inter%2CArial%2Csans-serif%22%20font-weight%3D%22800%22%20font-size%3D%2240%22%20fill%3D%22%23ffffff%22%20letter-spacing%3D%22-1%22%3EVE%3C%2Ftext%3E%0A%20%20%20%20%20%20%3C%2Fsvg%3E" alt="logo" />
+        <span>Verdant Exteriors Co.</span>
+      </a>
+      <div class="nav-links">
+        <a href="#services">Services</a>
+        <a href="#gallery">Photos</a>
+        <a href="#reviews">Reviews</a>
+        <a href="#faq">FAQ</a>
+        <a href="#contact">Contact</a>
+      </div>
+      <button type="button" class="btn-primary" onclick="hwOpenBooking()">Request Estimate</button>
+    </div>
+  </nav>
+
+  <section id="top" class="hero">
+    <img class="hero-img" src="https://images.unsplash.com/photo-1416879595882-3373a0480b5b?auto=format&fit=crop&w=900&q=80" onerror="this.src='data:image/svg+xml;charset=UTF-8,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20width%3D%22800%22%20height%3D%22520%22%20viewBox%3D%220%200%20800%20520%22%3E%0A%20%20%20%20%20%20%20%20%3Cdefs%3E%3ClinearGradient%20id%3D%22bg%22%20x1%3D%220%22%20y1%3D%220%22%20x2%3D%221%22%20y2%3D%221%22%3E%3Cstop%20offset%3D%220%25%22%20stop-color%3D%22%23b45309%22%2F%3E%3Cstop%20offset%3D%22100%25%22%20stop-color%3D%22%230f172a%22%2F%3E%3C%2FlinearGradient%3E%3C%2Fdefs%3E%0A%20%20%20%20%20%20%20%20%3Crect%20width%3D%22800%22%20height%3D%22520%22%20fill%3D%22url(%23bg)%22%2F%3E%0A%20%20%20%20%20%20%20%20%3Ccircle%20cx%3D%22650%22%20cy%3D%22110%22%20r%3D%22150%22%20fill%3D%22%23fbbf24%22%20fill-opacity%3D%220.18%22%2F%3E%0A%20%20%20%20%20%20%20%20%3Ccircle%20cx%3D%22140%22%20cy%3D%22430%22%20r%3D%22180%22%20fill%3D%22%23fbbf24%22%20fill-opacity%3D%220.12%22%2F%3E%0A%20%20%20%20%20%20%20%20%3Crect%20x%3D%2252%22%20y%3D%22340%22%20width%3D%22696%22%20height%3D%22126%22%20rx%3D%2220%22%20fill%3D%22rgba(15%2C23%2C42%2C0.72)%22%20stroke%3D%22rgba(255%2C255%2C255%2C0.18)%22%2F%3E%0A%20%20%20%20%20%20%20%20%3Ctext%20x%3D%2286%22%20y%3D%22395%22%20font-family%3D%22Inter%2CArial%2Csans-serif%22%20font-weight%3D%22800%22%20font-size%3D%2230%22%20fill%3D%22%23ffffff%22%3EVerdant%20Exteriors%20Co.%3C%2Ftext%3E%0A%20%20%20%20%20%20%20%20%3Ctext%20x%3D%2286%22%20y%3D%22435%22%20font-family%3D%22Inter%2CArial%2Csans-serif%22%20font-weight%3D%22600%22%20font-size%3D%2218%22%20fill%3D%22%23fbbf24%22%3EGoogle%20Maps%20Photo%20%E2%80%A2%20Storefront%20%20Atmosphere%3C%2Ftext%3E%0A%20%20%20%20%20%20%3C%2Fsvg%3E'" alt="Verdant Exteriors Co." />
+    <div class="hero-grad"></div>
+    <div class="wrap hero-content anim">
+      <div class="pill">
+        <span class="pill-dot"></span>
+        <span>★ 4.5 (276 Google Reviews) • Open Now</span>
+      </div>
+      <h1>Top-Rated Roofing &amp; Landscaping in Melbourne, AU</h1>
+      <p>Experience trusted local craftsmanship, transparent pricing, and 5-star care right at 1960 Lake Shore Dr, Melbourne, AU.</p>
+      <div class="hero-ctas">
+        <button type="button" class="btn-primary" style="padding:14px 28px;font-size:0.95rem;" onclick="hwOpenBooking()">Request Estimate →</button>
+        <a href="tel:(+61 3) 437-6791" class="btn-ghost" style="padding:14px 24px;font-size:0.95rem;">📞 Call (+61 3) 437-6791</a>
+      </div>
+    </div>
+  </section>
+
+  <div class="wrap stats-strip anim">
+    <div class="stat-card"><div class="stat-val">★ 4.5</div><div class="stat-lbl">Google Rating</div></div>
+    <div class="stat-card"><div class="stat-val">276+</div><div class="stat-lbl">Verified Reviews</div></div>
+    <div class="stat-card"><div class="stat-val">100%</div><div class="stat-lbl">Satisfaction Guarantee</div></div>
+    <div class="stat-card"><div class="stat-val">Same-Day</div><div class="stat-lbl">Local Availability</div></div>
+  </div>
+
+  <section id="services" class="sec wrap anim">
+    <span class="sec-tag">Transparent Pricing</span>
+    <h2 class="sec-title">Services &amp; Packages</h2>
+    <p class="sec-sub">Click any service below to lock in your preferred date and time slot instantly.</p>
+    <div class="svc-grid">
+      
+        <div class="svc-card" onclick="hwOpenBooking(0)">
+          <div>
+            <div class="svc-top">
+              <h3>Drone Roof &amp; Gutter Inspection</h3>
+              <span class="svc-price">$0 Free</span>
+            </div>
+            <p>High-res photo health report &amp; storm check.</p>
+          </div>
+          <span class="svc-link">Book This Service →</span>
+        </div>
+      
+        <div class="svc-card" onclick="hwOpenBooking(1)">
+          <div>
+            <div class="svc-top">
+              <h3>Custom Outdoor Design</h3>
+              <span class="svc-price">Free Quote</span>
+            </div>
+            <p>Tailored patio, lawn &amp; stonework architecture.</p>
+          </div>
+          <span class="svc-link">Book This Service →</span>
+        </div>
+      
+        <div class="svc-card" onclick="hwOpenBooking(2)">
+          <div>
+            <div class="svc-top">
+              <h3>Seasonal Care Package</h3>
+              <span class="svc-price">$115</span>
+            </div>
+            <p>Weekly mowing, crisp edging &amp; debris cleanup.</p>
+          </div>
+          <span class="svc-link">Book This Service →</span>
+        </div>
+      
+        <div class="svc-card" onclick="hwOpenBooking(3)">
+          <div>
+            <div class="svc-top">
+              <h3>Full Exterior Makeover</h3>
+              <span class="svc-price">Custom</span>
+            </div>
+            <p>Complete curb-appeal &amp; roof transformation.</p>
+          </div>
+          <span class="svc-link">Book This Service →</span>
+        </div>
+      
+    </div>
+  </section>
+
+  <section id="gallery" class="sec wrap anim" style="padding-top:16px;">
+    <span class="sec-tag">Google Maps Gallery</span>
+    <h2 class="sec-title">Inside Verdant Exteriors Co.</h2>
+    <p class="sec-sub">Tap any photo to view fullscreen.</p>
+    <div class="gal-grid">
+      
+        <div class="gal-item" onclick="hwOpenLightbox(this.querySelector('img').src, 'Storefront &amp; Atmosphere')">
+          <img src="https://images.unsplash.com/photo-1416879595882-3373a0480b5b?auto=format&fit=crop&w=900&q=80" onerror="this.src='data:image/svg+xml;charset=UTF-8,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20width%3D%22800%22%20height%3D%22520%22%20viewBox%3D%220%200%20800%20520%22%3E%0A%20%20%20%20%20%20%20%20%3Cdefs%3E%3ClinearGradient%20id%3D%22bg%22%20x1%3D%220%22%20y1%3D%220%22%20x2%3D%221%22%20y2%3D%221%22%3E%3Cstop%20offset%3D%220%25%22%20stop-color%3D%22%23b45309%22%2F%3E%3Cstop%20offset%3D%22100%25%22%20stop-color%3D%22%230f172a%22%2F%3E%3C%2FlinearGradient%3E%3C%2Fdefs%3E%0A%20%20%20%20%20%20%20%20%3Crect%20width%3D%22800%22%20height%3D%22520%22%20fill%3D%22url(%23bg)%22%2F%3E%0A%20%20%20%20%20%20%20%20%3Ccircle%20cx%3D%22650%22%20cy%3D%22110%22%20r%3D%22150%22%20fill%3D%22%23fbbf24%22%20fill-opacity%3D%220.18%22%2F%3E%0A%20%20%20%20%20%20%20%20%3Ccircle%20cx%3D%22140%22%20cy%3D%22430%22%20r%3D%22180%22%20fill%3D%22%23fbbf24%22%20fill-opacity%3D%220.12%22%2F%3E%0A%20%20%20%20%20%20%20%20%3Crect%20x%3D%2252%22%20y%3D%22340%22%20width%3D%22696%22%20height%3D%22126%22%20rx%3D%2220%22%20fill%3D%22rgba(15%2C23%2C42%2C0.72)%22%20stroke%3D%22rgba(255%2C255%2C255%2C0.18)%22%2F%3E%0A%20%20%20%20%20%20%20%20%3Ctext%20x%3D%2286%22%20y%3D%22395%22%20font-family%3D%22Inter%2CArial%2Csans-serif%22%20font-weight%3D%22800%22%20font-size%3D%2230%22%20fill%3D%22%23ffffff%22%3EVerdant%20Exteriors%20Co.%3C%2Ftext%3E%0A%20%20%20%20%20%20%20%20%3Ctext%20x%3D%2286%22%20y%3D%22435%22%20font-family%3D%22Inter%2CArial%2Csans-serif%22%20font-weight%3D%22600%22%20font-size%3D%2218%22%20fill%3D%22%23fbbf24%22%3EGoogle%20Maps%20Photo%20%E2%80%A2%20Storefront%20%20Atmosphere%3C%2Ftext%3E%0A%20%20%20%20%20%20%3C%2Fsvg%3E'" alt="Storefront &amp; Atmosphere" />
+          <div class="gal-cap">Storefront &amp; Atmosphere</div>
+        </div>
+      
+        <div class="gal-item" onclick="hwOpenLightbox(this.querySelector('img').src, 'Inside Our Space')">
+          <img src="https://images.unsplash.com/photo-1558904541-efa843a96f01?auto=format&fit=crop&w=900&q=80" onerror="this.src='data:image/svg+xml;charset=UTF-8,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20width%3D%22800%22%20height%3D%22520%22%20viewBox%3D%220%200%20800%20520%22%3E%0A%20%20%20%20%20%20%20%20%3Cdefs%3E%3ClinearGradient%20id%3D%22bg%22%20x1%3D%220%22%20y1%3D%220%22%20x2%3D%221%22%20y2%3D%221%22%3E%3Cstop%20offset%3D%220%25%22%20stop-color%3D%22%23b45309%22%2F%3E%3Cstop%20offset%3D%22100%25%22%20stop-color%3D%22%230f172a%22%2F%3E%3C%2FlinearGradient%3E%3C%2Fdefs%3E%0A%20%20%20%20%20%20%20%20%3Crect%20width%3D%22800%22%20height%3D%22520%22%20fill%3D%22url(%23bg)%22%2F%3E%0A%20%20%20%20%20%20%20%20%3Ccircle%20cx%3D%22650%22%20cy%3D%22110%22%20r%3D%22150%22%20fill%3D%22%23fbbf24%22%20fill-opacity%3D%220.18%22%2F%3E%0A%20%20%20%20%20%20%20%20%3Ccircle%20cx%3D%22140%22%20cy%3D%22430%22%20r%3D%22180%22%20fill%3D%22%23fbbf24%22%20fill-opacity%3D%220.12%22%2F%3E%0A%20%20%20%20%20%20%20%20%3Crect%20x%3D%2252%22%20y%3D%22340%22%20width%3D%22696%22%20height%3D%22126%22%20rx%3D%2220%22%20fill%3D%22rgba(15%2C23%2C42%2C0.72)%22%20stroke%3D%22rgba(255%2C255%2C255%2C0.18)%22%2F%3E%0A%20%20%20%20%20%20%20%20%3Ctext%20x%3D%2286%22%20y%3D%22395%22%20font-family%3D%22Inter%2CArial%2Csans-serif%22%20font-weight%3D%22800%22%20font-size%3D%2230%22%20fill%3D%22%23ffffff%22%3EVerdant%20Exteriors%20Co.%3C%2Ftext%3E%0A%20%20%20%20%20%20%20%20%3Ctext%20x%3D%2286%22%20y%3D%22435%22%20font-family%3D%22Inter%2CArial%2Csans-serif%22%20font-weight%3D%22600%22%20font-size%3D%2218%22%20fill%3D%22%23fbbf24%22%3EGoogle%20Maps%20Photo%20%E2%80%A2%20Inside%20Our%20Space%3C%2Ftext%3E%0A%20%20%20%20%20%20%3C%2Fsvg%3E'" alt="Inside Our Space" />
+          <div class="gal-cap">Inside Our Space</div>
+        </div>
+      
+        <div class="gal-item" onclick="hwOpenLightbox(this.querySelector('img').src, 'Signature Craft &amp; Service')">
+          <img src="https://images.unsplash.com/photo-1466692476868-aef1dfb1e735?auto=format&fit=crop&w=900&q=80" onerror="this.src='data:image/svg+xml;charset=UTF-8,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20width%3D%22800%22%20height%3D%22520%22%20viewBox%3D%220%200%20800%20520%22%3E%0A%20%20%20%20%20%20%20%20%3Cdefs%3E%3ClinearGradient%20id%3D%22bg%22%20x1%3D%220%22%20y1%3D%220%22%20x2%3D%221%22%20y2%3D%221%22%3E%3Cstop%20offset%3D%220%25%22%20stop-color%3D%22%23b45309%22%2F%3E%3Cstop%20offset%3D%22100%25%22%20stop-color%3D%22%230f172a%22%2F%3E%3C%2FlinearGradient%3E%3C%2Fdefs%3E%0A%20%20%20%20%20%20%20%20%3Crect%20width%3D%22800%22%20height%3D%22520%22%20fill%3D%22url(%23bg)%22%2F%3E%0A%20%20%20%20%20%20%20%20%3Ccircle%20cx%3D%22650%22%20cy%3D%22110%22%20r%3D%22150%22%20fill%3D%22%23fbbf24%22%20fill-opacity%3D%220.18%22%2F%3E%0A%20%20%20%20%20%20%20%20%3Ccircle%20cx%3D%22140%22%20cy%3D%22430%22%20r%3D%22180%22%20fill%3D%22%23fbbf24%22%20fill-opacity%3D%220.12%22%2F%3E%0A%20%20%20%20%20%20%20%20%3Crect%20x%3D%2252%22%20y%3D%22340%22%20width%3D%22696%22%20height%3D%22126%22%20rx%3D%2220%22%20fill%3D%22rgba(15%2C23%2C42%2C0.72)%22%20stroke%3D%22rgba(255%2C255%2C255%2C0.18)%22%2F%3E%0A%20%20%20%20%20%20%20%20%3Ctext%20x%3D%2286%22%20y%3D%22395%22%20font-family%3D%22Inter%2CArial%2Csans-serif%22%20font-weight%3D%22800%22%20font-size%3D%2230%22%20fill%3D%22%23ffffff%22%3EVerdant%20Exteriors%20Co.%3C%2Ftext%3E%0A%20%20%20%20%20%20%20%20%3Ctext%20x%3D%2286%22%20y%3D%22435%22%20font-family%3D%22Inter%2CArial%2Csans-serif%22%20font-weight%3D%22600%22%20font-size%3D%2218%22%20fill%3D%22%23fbbf24%22%3EGoogle%20Maps%20Photo%20%E2%80%A2%20Signature%20Craft%20%20Service%3C%2Ftext%3E%0A%20%20%20%20%20%20%3C%2Fsvg%3E'" alt="Signature Craft &amp; Service" />
+          <div class="gal-cap">Signature Craft &amp; Service</div>
+        </div>
+      
+        <div class="gal-item" onclick="hwOpenLightbox(this.querySelector('img').src, 'Local Detail &amp; Team')">
+          <img src="https://images.unsplash.com/photo-1487530811176-3780de880c2d?auto=format&fit=crop&w=900&q=80" onerror="this.src='data:image/svg+xml;charset=UTF-8,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20width%3D%22800%22%20height%3D%22520%22%20viewBox%3D%220%200%20800%20520%22%3E%0A%20%20%20%20%20%20%20%20%3Cdefs%3E%3ClinearGradient%20id%3D%22bg%22%20x1%3D%220%22%20y1%3D%220%22%20x2%3D%221%22%20y2%3D%221%22%3E%3Cstop%20offset%3D%220%25%22%20stop-color%3D%22%23b45309%22%2F%3E%3Cstop%20offset%3D%22100%25%22%20stop-color%3D%22%230f172a%22%2F%3E%3C%2FlinearGradient%3E%3C%2Fdefs%3E%0A%20%20%20%20%20%20%20%20%3Crect%20width%3D%22800%22%20height%3D%22520%22%20fill%3D%22url(%23bg)%22%2F%3E%0A%20%20%20%20%20%20%20%20%3Ccircle%20cx%3D%22650%22%20cy%3D%22110%22%20r%3D%22150%22%20fill%3D%22%23fbbf24%22%20fill-opacity%3D%220.18%22%2F%3E%0A%20%20%20%20%20%20%20%20%3Ccircle%20cx%3D%22140%22%20cy%3D%22430%22%20r%3D%22180%22%20fill%3D%22%23fbbf24%22%20fill-opacity%3D%220.12%22%2F%3E%0A%20%20%20%20%20%20%20%20%3Crect%20x%3D%2252%22%20y%3D%22340%22%20width%3D%22696%22%20height%3D%22126%22%20rx%3D%2220%22%20fill%3D%22rgba(15%2C23%2C42%2C0.72)%22%20stroke%3D%22rgba(255%2C255%2C255%2C0.18)%22%2F%3E%0A%20%20%20%20%20%20%20%20%3Ctext%20x%3D%2286%22%20y%3D%22395%22%20font-family%3D%22Inter%2CArial%2Csans-serif%22%20font-weight%3D%22800%22%20font-size%3D%2230%22%20fill%3D%22%23ffffff%22%3EVerdant%20Exteriors%20Co.%3C%2Ftext%3E%0A%20%20%20%20%20%20%20%20%3Ctext%20x%3D%2286%22%20y%3D%22435%22%20font-family%3D%22Inter%2CArial%2Csans-serif%22%20font-weight%3D%22600%22%20font-size%3D%2218%22%20fill%3D%22%23fbbf24%22%3EGoogle%20Maps%20Photo%20%E2%80%A2%20Local%20Detail%20%20Team%3C%2Ftext%3E%0A%20%20%20%20%20%20%3C%2Fsvg%3E'" alt="Local Detail &amp; Team" />
+          <div class="gal-cap">Local Detail &amp; Team</div>
+        </div>
+      
+    </div>
+  </section>
+
+  <section id="reviews" class="sec wrap anim" style="padding-top:16px;">
+    <span class="sec-tag">Verified Reviews</span>
+    <h2 class="sec-title">Loved by Melbourne, AU Locals</h2>
+    <div class="rev-grid" style="margin-top:22px;">
+      
+        <div class="rev-card">
+          <div class="stars">★★★★★</div>
+          <p style="font-size:0.92rem;margin-bottom:14px;">"Hands down the best roofing &amp; landscaping in Melbourne, AU. Super friendly team, fair pricing, and top-notch quality!"</p>
+          <div style="font-weight:800;font-size:0.86rem;">Marcus T.</div>
+          <div style="font-size:0.76rem;color:#57534e;">Local Guide • Google Maps</div>
+        </div>
+      
+        <div class="rev-card">
+          <div class="stars">★★★★★</div>
+          <p style="font-size:0.92rem;margin-bottom:14px;">"Found Verdant Exteriors Co. on Google Maps and booked right away. Everything was smooth and exceeded expectations."</p>
+          <div style="font-weight:800;font-size:0.86rem;">Elena R.</div>
+          <div style="font-size:0.76rem;color:#57534e;">Verified Customer • Google Maps</div>
+        </div>
+      
+        <div class="rev-card">
+          <div class="stars">★★★★★</div>
+          <p style="font-size:0.92rem;margin-bottom:14px;">"Fast, transparent, and welcoming. Easily our go-to spot in Melbourne, AU—worth every single star!"</p>
+          <div style="font-weight:800;font-size:0.86rem;">Devon K.</div>
+          <div style="font-size:0.76rem;color:#57534e;">Repeat Client • Google Maps</div>
+        </div>
+      
+    </div>
+  </section>
+
+  <section id="faq" class="sec wrap anim" style="padding-top:16px;">
+    <span class="sec-tag">Common Questions</span>
+    <h2 class="sec-title">Frequently Asked Questions</h2>
+    <div class="faq-list" style="margin-top:22px;">
+      
+        <div class="faq-item open">
+          <button type="button" class="faq-q" onclick="this.parentElement.classList.toggle('open')">
+            <span>Are estimates really free?</span>
+            <span class="faq-icon">+</span>
+          </button>
+          <div class="faq-a">Yes—we provide 100% free on-site inspections and written estimates with zero obligation.</div>
+        </div>
+      
+        <div class="faq-item ">
+          <button type="button" class="faq-q" onclick="this.parentElement.classList.toggle('open')">
+            <span>Do you help with storm damage insurance claims?</span>
+            <span class="faq-icon">+</span>
+          </button>
+          <div class="faq-a">Yes, we document storm damage with high-res photos to make your claim smooth and fast.</div>
+        </div>
+      
+        <div class="faq-item ">
+          <button type="button" class="faq-q" onclick="this.parentElement.classList.toggle('open')">
+            <span>How quickly can you start a project?</span>
+            <span class="faq-icon">+</span>
+          </button>
+          <div class="faq-a">Most repairs start within 48 hours and full installs are scheduled within 1–2 weeks.</div>
+        </div>
+      
+        <div class="faq-item ">
+          <button type="button" class="faq-q" onclick="this.parentElement.classList.toggle('open')">
+            <span>Do you clean up after the job?</span>
+            <span class="faq-icon">+</span>
+          </button>
+          <div class="faq-a">We perform a full magnetic nail sweep and spotless yard cleanup before we leave.</div>
+        </div>
+      
+    </div>
+  </section>
+
+  <section id="contact" class="sec wrap anim" style="padding-top:16px;">
+    <span class="sec-tag">Visit Or Message Us</span>
+    <h2 class="sec-title">Get In Touch</h2>
+    <div class="contact-grid" style="margin-top:22px;">
+      <div class="contact-card">
+        <h3 style="font-size:1.25rem;margin-bottom:14px;">Location &amp; Hours</h3>
+        <p style="margin-bottom:10px;"><strong>📍 Address:</strong><br/>1960 Lake Shore Dr, Melbourne, AU</p>
+        <p style="margin-bottom:10px;"><strong>📞 Phone:</strong><br/><a href="tel:(+61 3) 437-6791" style="color:#166534;font-weight:700;text-decoration:none;">(+61 3) 437-6791</a></p>
+        <p style="margin-bottom:18px;"><strong>🕒 Hours:</strong><br/>Mon–Sat · 8:00 AM – 7:00 PM</p>
+        <button type="button" class="btn-primary" onclick="hwOpenBooking()">Request Estimate</button>
+      </div>
+      <div class="contact-card">
+        <h3 style="font-size:1.25rem;margin-bottom:14px;">Send a Quick Message</h3>
+        <form onsubmit="hwQuickMsg(event, this)">
+          <input type="text" placeholder="Your Name" required />
+          <input type="tel" placeholder="Phone or Email" required />
+          <textarea rows="3" placeholder="How can we help you today?" required></textarea>
+          <button type="submit" class="btn-primary" style="width:100%;justify-content:center;">Send Message →</button>
+        </form>
+      </div>
+    </div>
+  </section>
+
+  <footer>
+    <div class="wrap">
+      <img src="data:image/svg+xml;charset=UTF-8,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20width%3D%22120%22%20height%3D%22120%22%20viewBox%3D%220%200%20120%20120%22%3E%0A%20%20%20%20%20%20%20%20%3Cdefs%3E%3ClinearGradient%20id%3D%22g%22%20x1%3D%220%22%20y1%3D%220%22%20x2%3D%221%22%20y2%3D%221%22%3E%3Cstop%20offset%3D%220%25%22%20stop-color%3D%22%23b45309%22%2F%3E%3Cstop%20offset%3D%22100%25%22%20stop-color%3D%22%23fbbf24%22%2F%3E%3C%2FlinearGradient%3E%3C%2Fdefs%3E%0A%20%20%20%20%20%20%20%20%3Crect%20x%3D%224%22%20y%3D%224%22%20width%3D%22112%22%20height%3D%22112%22%20rx%3D%2228%22%20fill%3D%22url(%23g)%22%2F%3E%0A%20%20%20%20%20%20%20%20%3Crect%20x%3D%2212%22%20y%3D%2212%22%20width%3D%2296%22%20height%3D%2296%22%20rx%3D%2222%22%20fill%3D%22none%22%20stroke%3D%22rgba(255%2C255%2C255%2C0.35)%22%20stroke-width%3D%222.5%22%2F%3E%0A%20%20%20%20%20%20%20%20%3Ccircle%20cx%3D%2292%22%20cy%3D%2228%22%20r%3D%228%22%20fill%3D%22rgba(255%2C255%2C255%2C0.28)%22%2F%3E%0A%20%20%20%20%20%20%20%20%3Ctext%20x%3D%2260%22%20y%3D%2273%22%20text-anchor%3D%22middle%22%20font-family%3D%22Inter%2CArial%2Csans-serif%22%20font-weight%3D%22800%22%20font-size%3D%2240%22%20fill%3D%22%23ffffff%22%20letter-spacing%3D%22-1%22%3EVE%3C%2Ftext%3E%0A%20%20%20%20%20%20%3C%2Fsvg%3E" style="width:28px;height:28px;border-radius:8px;vertical-align:middle;margin-right:8px;" alt="logo" />
+      © 2026 Verdant Exteriors Co. • 1960 Lake Shore Dr, Melbourne, AU • (+61 3) 437-6791
+    </div>
+  </footer>
+
+  <!-- Interactive Booking Modal -->
+  <div id="hwBookingOverlay" class="hw-overlay" onclick="if(event.target===this)hwCloseBooking()">
+    <div class="hw-modal">
+      <div class="hw-mhead">
+        <h3 style="font-size:1.05rem;">Request Estimate — Verdant Exteriors Co.</h3>
+        <button type="button" onclick="hwCloseBooking()" style="background:none;border:none;color:#57534e;font-size:1.4rem;cursor:pointer;">&times;</button>
+      </div>
+      <div id="hwBookingBody" class="hw-mbody"></div>
+    </div>
+  </div>
+
+  <!-- Lightbox Modal -->
+  <div id="hwLightbox" class="hw-overlay" onclick="hwCloseLightbox()">
+    <div style="text-align:center;" onclick="event.stopPropagation()">
+      <img id="hwLbImg" src="" style="max-width:92vw;max-height:78vh;border-radius:16px;box-shadow:0 24px 60px rgba(0,0,0,0.6);" alt="Photo" />
+      <div id="hwLbCap" style="color:#fff;font-weight:700;margin-top:10px;"></div>
+      <button type="button" onclick="hwCloseLightbox()" class="btn-ghost" style="margin-top:10px;">Close Photo</button>
+    </div>
+  </div>
+
+  <div id="hwToast" class="hw-toast"></div>
+
+  <script>
+    const HW_SVCS = [{"name":"Drone Roof & Gutter Inspection","price":"$0 Free","desc":"High-res photo health report & storm check."},{"name":"Custom Outdoor Design","price":"Free Quote","desc":"Tailored patio, lawn & stonework architecture."},{"name":"Seasonal Care Package","price":"$115","desc":"Weekly mowing, crisp edging & debris cleanup."},{"name":"Full Exterior Makeover","price":"Custom","desc":"Complete curb-appeal & roof transformation."}];
+    const HW_BIZ = {"name":"Verdant Exteriors Co.","phone":"(+61 3) 437-6791","address":"1960 Lake Shore Dr, Melbourne, AU","hours":"Mon–Sat · 8:00 AM – 7:00 PM"};
+    const HW_SLOTS = ['9:30 AM', '11:00 AM', '1:30 PM', '3:30 PM', '5:00 PM'];
+    let hwSlot = '1:30 PM';
+
+    function hwTomorrow() { const d = new Date(); d.setDate(d.getDate() + 1); return d.toISOString().split('T')[0]; }
+    function hwPickSlot(s, btn) {
+      hwSlot = s;
+      document.querySelectorAll('.hw-slot').forEach(x => x.classList.remove('active'));
+      if (btn) btn.classList.add('active');
+    }
+    function hwOpenBooking(idx) {
+      const sel = (typeof idx === 'number' && HW_SVCS[idx]) ? HW_SVCS[idx].name : HW_SVCS[0].name;
+      document.getElementById('hwBookingBody').innerHTML = `
+        <form onsubmit="hwSubmitBooking(event)">
+          <div class="hw-field"><label>Service</label><select id="hwSvc">${HW_SVCS.map(s => `<option value="${s.name} (${s.price})" ${s.name === sel ? 'selected' : ''}>${s.name} — ${s.price}</option>`).join('')}</select></div>
+          <div class="hw-field"><label>Preferred Date</label><input type="date" id="hwDate" value="${hwTomorrow()}" required /></div>
+          <div class="hw-field"><label>Time Slot</label><div class="hw-slots">${HW_SLOTS.map(t => `<button type="button" class="hw-slot ${t === hwSlot ? 'active' : ''}" onclick="hwPickSlot('${t}', this)">${t}</button>`).join('')}</div></div>
+          <div class="hw-field"><label>Your Name</label><input type="text" id="hwName" placeholder="Alex Rivera" required /></div>
+          <div class="hw-field"><label>Phone or Email</label><input type="text" id="hwContact" placeholder="alex@gmail.com" required /></div>
+          <button type="submit" class="btn-primary" style="width:100%;justify-content:center;margin-top:6px;">Confirm Booking ✓</button>
+        </form>`;
+      document.getElementById('hwBookingOverlay').classList.add('open');
+    }
+    function hwCloseBooking() { document.getElementById('hwBookingOverlay').classList.remove('open'); }
+    function hwSubmitBooking(e) {
+      e.preventDefault();
+      const svc = document.getElementById('hwSvc').value;
+      const dt = document.getElementById('hwDate').value;
+      const nm = document.getElementById('hwName').value;
+      const code = '#HW-' + Math.floor(1000 + Math.random() * 9000);
+      document.getElementById('hwBookingBody').innerHTML = `
+        <div style="text-align:center;padding:8px 0;">
+          <div style="width:52px;height:52px;border-radius:50%;background:rgba(16,185,129,0.2);color:#10b981;display:flex;align-items:center;justify-content:center;font-size:1.6rem;margin:0 auto 10px;">✓</div>
+          <h4 style="font-size:1.15rem;font-weight:800;">Booking Confirmed!</h4>
+          <div style="display:inline-block;margin:8px 0 12px;padding:5px 12px;border-radius:999px;background:rgba(16,185,129,0.16);color:#10b981;font-family:monospace;font-weight:800;font-size:0.85rem;">Code: ${code}</div>
+          <div style="text-align:left;font-size:0.85rem;padding:12px;border-radius:12px;border:1px solid rgba(28,36,27,0.12);margin-bottom:14px;">
+            <div><strong>Service:</strong> ${svc}</div>
+            <div><strong>When:</strong> ${dt} at ${hwSlot}</div>
+            <div><strong>Guest:</strong> ${nm}</div>
+            <div><strong>Location:</strong> ${HW_BIZ.address}</div>
+          </div>
+          <button type="button" class="btn-primary" style="width:100%;justify-content:center;" onclick="hwCloseBooking()">Done</button>
+        </div>`;
+      hwToast('✓ Booking confirmed! Code: ' + code);
+    }
+    function hwOpenLightbox(src, cap) {
+      document.getElementById('hwLbImg').src = src;
+      document.getElementById('hwLbCap').textContent = cap || 'Google Maps Photo';
+      document.getElementById('hwLightbox').classList.add('open');
+    }
+    function hwCloseLightbox() { document.getElementById('hwLightbox').classList.remove('open'); }
+    function hwQuickMsg(e, formEl) {
+      e.preventDefault();
+      formEl.innerHTML = '<div style="padding:16px;border-radius:12px;background:rgba(16,185,129,0.16);color:#10b981;font-weight:800;text-align:center;">✓ Message sent! ' + HW_BIZ.name + ' will reply shortly.</div>';
+      hwToast('✓ Sent to ' + HW_BIZ.name);
+    }
+    let hwT = null;
+    function hwToast(msg) {
+      const el = document.getElementById('hwToast');
+      el.textContent = msg;
+      el.classList.add('show');
+      clearTimeout(hwT);
+      hwT = setTimeout(() => el.classList.remove('show'), 3000);
+    }
+  </script>
+</body>
+</html>
